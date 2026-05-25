@@ -1,7 +1,5 @@
 import csv
-
-
-
+import os
 #--------- Start of Functions to be implemented for Practice Lab 1 -----------------------
 
 ##########################################################
@@ -15,12 +13,25 @@ import csv
 ##########################################################
 def get_longest_workout(workouts):
     longest = None
-
+    min = 0
     # Add your implementation from here
     #HINT: Loop through workouts and compare durations
 
+    if workouts == []:
 
-    return longest
+        return longest
+
+
+    for i in range(len(workouts)):
+        if workouts[i]['duration'] > min:
+            min = workouts[i]['duration']
+            longestList = {"date": workouts[i]['date'], "activity": workouts[i]['activity'], "duration": workouts[i]['duration'] }
+
+    print(longestList)
+
+    return longestList
+    
+
 
 ##################################################################
 # Function to calculate total duration of all workouts           #
@@ -35,7 +46,8 @@ def calc_total_duration(workouts):
 
     # Add your implementation from here
     #HINT: start with this code: for workout in workouts:
-
+    for i in range(len(workouts)):
+        total = total + workouts[i]['duration']
 
     return total
 
@@ -52,9 +64,9 @@ def calc_average_duration(workouts):
 
     # Add your implementation from here
     #HINT: Use calc_total_duration(workouts) and len(workouts)
-
-
+    average = calc_total_duration(workouts) / len(workouts)
     return average
+
 
 #--------- End of Functions to be implemented for Practice Lab 1 -----------------------
 
@@ -89,7 +101,10 @@ def load_csv():
     workouts = []
 
     try:
-        with open('workouts.csv', 'r') as file:
+        base_dir = os.path.dirname(os.path.abspath(__file__))
+        file_path = os.path.join(base_dir, 'workouts.csv')
+
+        with open(file_path, 'r') as file:
             csv_reader = csv.DictReader(file)
             for row in csv_reader:
                 workouts.append({
@@ -121,7 +136,7 @@ def display_all_records(workouts):
 
     for workout in workouts:
         print(f"{workout['date']:<15} {workout['activity']:<20} {workout['duration']:<15.0f}")
-
+        
     print("=" * 50)
 
 
